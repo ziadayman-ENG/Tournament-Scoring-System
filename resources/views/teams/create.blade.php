@@ -1,0 +1,41 @@
+@extends('layouts.app')
+
+@section('title', 'Add team')
+
+@section('content')
+
+    <a href="{{ route('teams.index') }}"
+       class="font-mono text-xs text-bone/40 hover:text-bone/70 transition-colors">&larr; BACK TO TEAMS</a>
+
+    <h1 class="text-3xl font-bold tracking-tight mt-6 mb-10">Add a new team</h1>
+
+    @if ($errors->any())
+        <div class="mb-6 border border-red-400/40 bg-red-400/10 text-red-200 px-4 py-3 rounded-md text-sm">
+            <ul class="list-disc list-inside space-y-1">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <div class="border border-line rounded-lg p-6 max-w-md bg-panel">
+        <form method="POST" action="{{ route('teams.store') }}" class="space-y-5">
+            @csrf
+
+            <div>
+                <label for="name" class="block text-sm font-medium text-bone/80 mb-2">Team name</label>
+                <input type="text" name="name" id="name" required value="{{ old('name') }}"
+                    placeholder="e.g. Falcons"
+                    class="w-full bg-ink border border-line rounded-md px-3 py-2 text-sm text-bone
+                           focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold/50">
+            </div>
+
+            <button type="submit"
+                class="w-full bg-gold text-ink font-semibold text-sm rounded-md py-2.5 hover:bg-gold/90 transition-colors">
+                Save team
+            </button>
+        </form>
+    </div>
+
+@endsection
